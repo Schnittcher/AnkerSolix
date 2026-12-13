@@ -47,12 +47,7 @@ class AnkerSolixDevice extends IPSModule
 
         $this->MaintainVariablesForType($this->ReadPropertyString('DeviceType'));
 
-        if (!$this->HasActiveParent()) {
-            $this->SetStatus(201);
-            $this->SetTimerInterval('UpdateTimer', 0);
-            return;
-        }
-
+        // Timer unabhängig vom Zustand des IO-Moduls starten: beim Symcon-Start ist es evtl. noch nicht aktiv
         $this->SetStatus(102);
         $this->SetTimerInterval('UpdateTimer', 1000);
     }
@@ -63,6 +58,12 @@ class AnkerSolixDevice extends IPSModule
     public function UpdateData(): void
     {
         $this->SetTimerInterval('UpdateTimer', $this->ReadPropertyInteger('UpdateInterval') * 1000);
+
+        // Nur die Verbindung prüfen, nicht HasActiveParent: sonst kann das IO nach einem Login-Fehler nie neu anmelden
+        if (IPS_GetInstance($this->InstanceID)['ConnectionID'] === 0) {
+            $this->SetStatus(201);
+            return;
+        }
 
         try {
             $type = $this->ReadPropertyString('DeviceType');

@@ -1,5 +1,10 @@
 # Changelog
 
+## 13.12.2026 - Version 1.5
+
+### Fixes
+- Device-Instanzen aktualisieren nach einem Neustart von Symcon wieder selbstständig. Ein Skript zum Anstoßen der Aktualisierung wird nicht mehr benötigt.
+
 ## 13.11.2026 - Version 1.4
 
 ### Fixes
