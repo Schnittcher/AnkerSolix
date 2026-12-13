@@ -1,5 +1,5 @@
 [![Version](https://img.shields.io/badge/Symcon-PHPModul-red.svg)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/)
-![Version](https://img.shields.io/badge/Symcon%20Version-8.1%20%3E-blue.svg)
+![Version](https://img.shields.io/badge/Symcon%20Version-9.0%20%3E-blue.svg)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 # Anker Solix Konfigurator
@@ -17,7 +17,7 @@ Erkennt automatisch alle Geräte der verbundenen Anker Solix Anlage und ermögli
 
 ## 1. Voraussetzungen
 
-- IP-Symcon ab Version 8.1
+- Symcon ab Version 9.0
 - Eingerichtetes **Anker Solix IO**-Modul mit gültigen Zugangsdaten
 
 ## 2. Einrichtung
@@ -28,6 +28,8 @@ Erkennt automatisch alle Geräte der verbundenen Anker Solix Anlage und ermögli
 3. Konfigurator öffnen — alle Geräte der Anlage erscheinen in der Liste
 4. Gewünschtes Gerät markieren → **Erstellen**  
    → Die Device-Instanz wird vollständig vorbefüllt angelegt und startet sofort
+
+Bereits angelegte Instanzen, deren Gerät die Anker Cloud nicht (mehr) meldet, stehen rot in der Liste.
 
 ## 3. Gerätetypen
 

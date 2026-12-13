@@ -110,9 +110,9 @@ class AnkerSolixDevice extends IPSModule
             if ($device === null && !empty($list)) $device = $list[0];
             $this->LogMessage('AnkerSolix Debug Device: ' . json_encode($device, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), KL_MESSAGE);
 
-            echo 'Debug-Daten ins Symcon-Nachrichtenarchiv geschrieben.';
+            echo $this->Translate('Debug data written to the Symcon message log.');
         } catch (Exception $e) {
-            echo 'Fehler: ' . $e->getMessage();
+            echo $this->Translate('Error') . ': ' . $e->getMessage();
         }
     }
 

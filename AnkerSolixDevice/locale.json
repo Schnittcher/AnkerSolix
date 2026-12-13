@@ -1,6 +1,10 @@
 {
     "translations": {
         "de": {
+            "Debug data written to the Symcon message log.": "Debug-Daten ins Symcon-Nachrichtenarchiv geschrieben.",
+            "Error": "Fehler",
+            "Connected": "Verbunden",
+            "Disconnected": "Getrennt",
             "Solar Power": "Solarleistung",
             "Battery Level": "Batterieladung",
             "Battery Energy": "Batterieenergie",

@@ -41,6 +41,7 @@ class AnkerSolixKonfigurator extends IPSModule
     {
         $form = json_decode(file_get_contents(__DIR__ . '/form.json'), true);
         $values = [];
+        $siteNames = [];
 
         try {
             $sites = $this->RequestIO('GetSiteList', []);
@@ -48,6 +49,7 @@ class AnkerSolixKonfigurator extends IPSModule
             foreach ($sites as $site) {
                 $siteId = $site['site_id'] ?? '';
                 $siteName = $site['site_name'] ?? $siteId;
+                $siteNames[$siteId] = $siteName;
                 $scene = $this->RequestIO('GetSceneInfo', ['SiteId' => $siteId]);
 
                 // power_site_type 1 = Home Energy System (X1) — eigener API-Dienst
@@ -75,12 +77,14 @@ class AnkerSolixKonfigurator extends IPSModule
                 }
 
                 if (!$foundAny) {
-                    $values[] = $this->BuildRow($siteName, 'Keine Geräte', '-', '', $siteId, '');
+                    $values[] = $this->BuildRow($siteName, $this->Translate('No devices'), '-', '', $siteId, '');
                 }
             }
         } catch (Exception $e) {
             $this->LogMessage('Anker Solix Konfigurator: ' . $e->getMessage(), KL_ERROR);
         }
+
+        $values = array_merge($values, $this->BuildMissingRows($values, $siteNames));
 
         foreach ($form['elements'] as &$element) {
             if (($element['type'] ?? '') === 'Configurator') {
@@ -101,9 +105,9 @@ class AnkerSolixKonfigurator extends IPSModule
                 $scene = $this->RequestIO('GetSceneInfo', ['SiteId' => $siteId]);
                 $this->LogMessage('AnkerSolix Konfigurator Debug Site ' . $siteId . ': ' . json_encode($scene, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), KL_MESSAGE);
             }
-            echo 'Debug-Daten ins Symcon-Nachrichtenarchiv geschrieben.';
+            echo $this->Translate('Debug data written to the Symcon message log.');
         } catch (Exception $e) {
-            echo 'Fehler: ' . $e->getMessage();
+            echo $this->Translate('Error') . ': ' . $e->getMessage();
         }
     }
 
@@ -157,7 +161,7 @@ class AnkerSolixKonfigurator extends IPSModule
         }
 
         if (empty($rows)) {
-            $rows[] = $this->BuildRow($siteName, 'Keine HES-Geräte', '-', '', $siteId, '');
+            $rows[] = $this->BuildRow($siteName, $this->Translate('No HES devices'), '-', '', $siteId, '');
         }
         return $rows;
     }
@@ -182,6 +186,35 @@ class AnkerSolixKonfigurator extends IPSModule
                 ],
             ],
         ];
+    }
+
+    // Instanzen am selben IO, die die Cloud nicht (mehr) meldet: ohne "create" stellt Symcon die Zeile rot dar
+    private function BuildMissingRows(array $rows, array $siteNames): array
+    {
+        $ioId = IPS_GetInstance($this->InstanceID)['ConnectionID'];
+        if ($ioId === 0) {
+            return [];
+        }
+
+        $listed = array_column($rows, 'instanceID');
+        $labels = array_column(self::DEVICE_TYPES, 'label');
+        $labels = array_combine(array_keys(self::DEVICE_TYPES), $labels) + ['hes' => 'X1', 'hes_sub' => 'X1 Module'];
+        $missing = [];
+        foreach (IPS_GetInstanceListByModuleID('{660A99F2-398D-2B4D-9A1B-534DC3C70004}') as $id) {
+            if (in_array($id, $listed, true) || IPS_GetInstance($id)['ConnectionID'] !== $ioId) {
+                continue;
+            }
+            $siteId = IPS_GetProperty($id, 'SiteId');
+            $type = IPS_GetProperty($id, 'DeviceType');
+            $missing[] = [
+                'SiteName'   => $siteNames[$siteId] ?? $siteId,
+                'DeviceType' => $labels[$type] ?? '-',
+                'DeviceName' => IPS_GetName($id),
+                'DeviceSn'   => IPS_GetProperty($id, 'DeviceSn'),
+                'instanceID' => $id,
+            ];
+        }
+        return $missing;
     }
 
     private function FindExistingInstance(string $siteId, string $deviceSn, string $typeKey): int

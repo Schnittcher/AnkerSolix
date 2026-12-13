@@ -1,6 +1,10 @@
 {
     "translations": {
         "de": {
+            "Debug data written to the Symcon message log.": "Debug-Daten ins Symcon-Nachrichtenarchiv geschrieben.",
+            "Error": "Fehler",
+            "No devices": "Keine Geräte",
+            "No HES devices": "Keine HES-Geräte",
             "Anker Solix Devices": "Anker Solix Geräte",
             "Site": "Anlage",
             "Type": "Typ",

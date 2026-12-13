@@ -82,11 +82,11 @@ class AnkerSolixIO extends IPSModule
         try {
             $token = $this->Login();
             if ($token !== null) {
-                echo 'Verbindung erfolgreich!';
+                echo $this->Translate('Connection successful!');
                 $this->SetStatus(102);
             }
         } catch (Exception $e) {
-            echo 'Fehler: ' . $e->getMessage();
+            echo $this->Translate('Error') . ': ' . $e->getMessage();
             $this->SetStatus(202);
         }
     }

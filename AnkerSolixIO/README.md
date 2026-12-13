@@ -1,5 +1,5 @@
 [![Version](https://img.shields.io/badge/Symcon-PHPModul-red.svg)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/)
-![Version](https://img.shields.io/badge/Symcon%20Version-8.1%20%3E-blue.svg)
+![Version](https://img.shields.io/badge/Symcon%20Version-9.0%20%3E-blue.svg)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 # Anker Solix IO
@@ -17,7 +17,7 @@ Splitter-Modul, das die Verbindung zur Anker Solix Cloud herstellt und den Auth-
 
 ## 1. Voraussetzungen
 
-- IP-Symcon ab Version 8.1
+- Symcon ab Version 9.0
 - Anker-Konto mit eingerichteter Solix-Anlage
 - PHP mit OpenSSL inkl. EC-Kurven-Unterstützung (`prime256v1`)
 

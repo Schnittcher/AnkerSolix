@@ -4,6 +4,8 @@
 
 ### Fixes
 - Device-Instanzen aktualisieren nach einem Neustart von Symcon wieder selbstständig. Ein Skript zum Anstoßen der Aktualisierung wird nicht mehr benötigt.
+- Der Konfigurator zeigt jetzt auch angelegte Instanzen an, deren Gerät die Anker Cloud nicht mehr meldet.
+- Fehlende Übersetzungen ergänzt, unter anderem beim Verbindungsstatus der X1.
 
 ## 13.11.2026 - Version 1.4
 
